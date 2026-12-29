@@ -35,6 +35,12 @@ To preview on your computer, double-click `index.html`.
 **Using another address?** Search `index.html` for `https://maradanilokeshkumar.github.io/` and replace
 every match. LinkedIn needs these full addresses to show the preview picture. All other paths are relative.
 
+## After you change a file
+
+Browsers keep saved copies of a site for about ten minutes. If one shows the new page with an old saved `style.css`, the layout looks broken.
+
+When you change `style.css` or `script.js`, open `index.html`, find the three places that say `?v=4`, and raise the number in all of them (`?v=5`, then `?v=6`). Upload `index.html` together with the changed file.
+
 ## Change the photograph
 
 Replace `assets/images/profile.jpg`, keeping the same name. A portrait shape works best: 800 x 1000 pixels,

@@ -126,7 +126,8 @@ html:not(.js) .js-only { display: none; }
 .scene img, .scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
 /* A deeper orange behind the text keeps it easy to read. */
 .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(133 58 26 / .22), rgb(133 58 26 / .34) 22%, rgb(133 58 26 / .3) 36%, transparent 58%); pointer-events: none; }
-.scene video { opacity: 0; transition: opacity .3s; }
+/* The film replaces the picture in one step, so the two never overlap. */
+.scene video { opacity: 0; }
 .scene video.on { opacity: 1; }
 .hero .wrap { position: relative; padding-block: clamp(2rem, 5vw, 4rem); pointer-events: none; }
 .hero-text { width: min(41%, 29rem); }
@@ -320,9 +321,19 @@ html:not(.js) .js-only { display: none; }
 /* =====================================================================
    8. SMALLER SCREENS
    ===================================================================== */
+@media (min-width: 72rem) {
+  /* The three buttons share one row, with the icons on the row below. */
+  .hero .actions { width: 30.5rem; max-width: 45vw; row-gap: .4rem; }
+  .hero .socials { flex-basis: 100%; margin-left: -.7rem; }
+}
 @media (min-width: 60.01rem) {
+  .cards:not(.filtered) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards:not(.filtered) .card:first-child .diagram { display: block; }
   .cards:not(.filtered) .card:first-child .mini { display: none; }
+}
+/* With two cards to a row, a last card left on its own takes the full row. */
+@media (min-width: 44.01rem) and (max-width: 60rem) {
+  .cards:not(.filtered) .card:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
 @media (max-width: 60rem) {
   .menu-btn { display: grid; }

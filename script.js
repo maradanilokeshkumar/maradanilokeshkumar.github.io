@@ -250,7 +250,8 @@ function initScene() {
     film.src = scene.dataset.film;
     let paused = false;   /* true when the visitor pressed pause */
     let visible = true;
-    const play = () => { if (!paused && visible) film.play().catch(() => { /* the picture stays */ }); };
+    let ready = false;    /* true once the film is at the picture's moment */
+    const play = () => { if (ready && !paused && visible) film.play().catch(() => { /* the picture stays */ }); };
     const setPaused = (value) => {
       paused = value;
       $('pause').setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
@@ -262,7 +263,7 @@ function initScene() {
       film.classList.add('on');
       $('scene-tools').hidden = false;
     }, { once: true });
-    film.addEventListener('seeked', play);
+    film.addEventListener('seeked', () => { ready = true; play(); });
     $('pause').addEventListener('click', () => setPaused(!paused));
     $('wave').addEventListener('click', () => {
       setPaused(false);
