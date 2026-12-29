@@ -180,6 +180,7 @@ html:not(.js) .js-only { display: none; }
 .timeline > li:not(:last-child)::after { content: ""; position: absolute; left: calc(.475rem - 1px); top: 1.45rem; bottom: -.1rem; width: 2px; background: var(--accent); transform-origin: top; }
 .timeline p { color: var(--muted); }
 .timeline > li:last-child { padding-bottom: 0; }
+.timeline .did { max-width: 38rem; margin-top: .45rem; color: var(--ink); }
 .sub { margin-top: 2.75rem; }
 .folds { margin-top: .9rem; border-bottom: 1px solid var(--line); }
 .folds details { border-top: 1px solid var(--line); }
@@ -219,6 +220,8 @@ html:not(.js) .js-only { display: none; }
 .card-open:focus-visible { outline: none; }
 .card:has(.card-open:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .card > p { max-width: 38rem; margin-top: .5rem; color: var(--muted); }
+.card > .period { margin-top: .3rem; font-variant-numeric: tabular-nums; }
+.period:empty { display: none; }
 .card .badges { margin-block: 1.1rem 1.25rem; }
 .card-cue { margin-top: auto; color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color .15s; }
 .card:hover .card-cue { text-decoration-color: currentColor; }
@@ -253,8 +256,9 @@ html:not(.js) .js-only { display: none; }
 /* =====================================================================
    7. CREDENTIALS, CONTACT AND FOOTER
    ===================================================================== */
-.certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.certs li { padding: 1.35rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.certs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+.certs li { grid-column: span 2; padding: 1.35rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.certs .featured { grid-column: span 3; }
 .certs .icon { width: 1.75rem; height: 1.75rem; margin-bottom: .9rem; color: var(--accent); }
 .certs p { margin-top: .4rem; color: var(--muted); }
 .rows li { display: grid; grid-template-columns: 1fr 8rem 4.5rem; gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); }
@@ -262,6 +266,8 @@ html:not(.js) .js-only { display: none; }
 .rows p { color: var(--muted); font-variant-numeric: tabular-nums; }
 .rows > li > p:last-child { text-align: right; }
 .rows.two li { grid-template-columns: 1fr auto; }
+.rows.plain li { display: block; }
+.rows.plain > li > p:last-child { max-width: 42rem; margin-top: .3rem; text-align: left; }
 #resume .actions { margin-top: 1.25rem; }
 
 .email { margin-top: 2rem; font-size: clamp(1.15rem, 4.4vw, 2.5rem); font-weight: 650; font-stretch: 110%; line-height: 1.2; letter-spacing: -.015em; overflow-wrap: anywhere; }
@@ -305,8 +311,9 @@ html:not(.js) .js-only { display: none; }
   .panel td:nth-child(n + 3) { white-space: nowrap; }
   .skills > div { grid-template-columns: 1fr; }
   .cards, .certs { grid-template-columns: 1fr; }
-  .certs li { display: flex; gap: .9rem; align-items: center; }
-  .certs .icon { margin: 0; }
+  .certs li, .certs .featured { grid-column: auto; }
+  .certs li { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; }
+  .certs .icon { grid-row: 1 / 3; margin: 0; }
   .search { flex-basis: 100%; max-width: none; }
   .rows:not(.two) li { grid-template-columns: 1fr auto; }
   .rows:not(.two) li > div { grid-column: 1 / -1; }

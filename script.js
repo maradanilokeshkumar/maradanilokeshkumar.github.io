@@ -9,7 +9,7 @@
    Experience section in index.html. */
 const ROLES = [
   { title: 'IT Analyst', city: 'Mexico City', start: '2024-08', end: '' },
-  { title: 'Lead System Engineer', city: 'Mexico City', start: '2022-05', end: '2024-08' },
+  { title: 'Lead System Engineer', city: 'Mexico City', start: '2022-05', end: '2024-07' },
   { title: 'Software Engineer', city: 'Hyderabad', start: '2020-02', end: '2022-04' }
 ];
 
@@ -18,6 +18,7 @@ const ROLES = [
    Required: id (lowercase-with-dashes, unique), title, category, summary, stack.
    Optional: leave any of these out and that heading is not shown.
      domain        text   Industry
+     period        text   When, such as '2022 to 2023'
      overview      text   Project overview
      problem       text   Business problem
      objectives    list   Project objectives
@@ -34,87 +35,101 @@ const ROLES = [
      note          text   Small print at the end
 
    Filter buttons are created from the category names you use. */
-const PRIVATE_NOTE = 'Client names, code and data are private, so they are not included here.';
+const PRIVATE_NOTE = 'Client names, internal system names, code and data are private, so they are not included here.';
+const BANKING = 'Banking and financial services';
 
 const PROJECTS = [
   {
-    id: 'ab-initio-development',
-    title: 'Ab Initio graph development',
-    category: 'Development',
-    domain: 'Banking and financial services',
-    summary: 'Graphs, plans and parameter sets that I design, develop, test and implement to project specifications.',
-    overview: 'Each project starts with a specification. I turn it into working Ab Initio artifacts and take them through design, development, testing and implementation.',
+    id: 'data-separation',
+    title: 'Large-scale data separation',
+    category: 'Data separation',
+    period: '2024',
+    domain: BANKING,
+    summary: 'I led pre-validation testing for one platform while shared Teradata data was divided between two organizations by a fixed date.',
+    overview: 'Two organizations shared the same data and had to be separated by a legal deadline. I led the pre-validation testing for one of the platforms involved.',
+    problem: 'Shared data and Teradata tables had to be segregated under the program’s separation guidelines, with every record ending up on the correct side.',
     role: [
-      'Design graphs, plans and parameter sets that meet the project specification.',
-      'Develop them using components such as Scan, Rollup, Reformat and Sort.',
-      'Test and implement the finished artifacts.',
-      'Document the process, technologies and tools used.'
+      'Planned the pre-validation testing for the platform, set its strategy and led its execution.',
+      'Worked on segregating the platform’s Teradata tables.',
+      'Created report scripts that emailed the execution results.',
+      'Handled change deployments.'
     ],
-    flow: [['Specification', 'Project needs'], ['Design', 'Graphs and plans'], ['Develop', 'Ab Initio GDE'], ['Test', 'Check artifacts'], ['Implement', 'Meets the spec']],
-    stack: ['Ab Initio', 'GDE', 'Express>IT (BRE)', 'Technical documentation'],
+    team: 'This was a large team effort across many systems. I led the validation work for one platform.',
+    flow: [['Shared data', 'Combined tables'], ['Segregate', 'By the guidelines'], ['Validate', 'Counts and details'], ['Report', 'Results by email'], ['Separate flow', 'Dedicated data']],
+    stack: ['Teradata', 'Data validation', 'Leading validation', 'Ab Initio GDE', 'Autosys', 'NDM file transfer', 'Bitbucket', 'Jenkins', 'ALM', 'ServiceNow', 'Change management'],
+    challenges: ['Validating the data on both sides: record counts and details had to match for each organization’s customers.'],
+    solutions: ['We checked counts and details as a team and kept backup options ready for immediate use.'],
+    results: ['The separation was completed on the legal date, with only very minor issues.'],
+    learnings: ['Managing time at every stage, holding timely review meetings, leading under pressure and adapting when plans change suddenly.'],
     note: PRIVATE_NOTE
   },
   {
-    id: 'teradata-loads',
-    title: 'Teradata loads and status emails',
-    category: 'Development',
-    domain: 'Banking and financial services',
-    summary: 'SQL that loads and unloads Teradata tables, with scripts that email the outcome.',
-    overview: 'ETL work depends on getting data in and out of Teradata, and on people knowing when a task has finished. I write the SQL for the first part and the scripts for the second.',
+    id: 'etl-support',
+    title: 'L3 support and process stabilization',
+    category: 'Production support',
+    period: '2025 to present',
+    domain: BANKING,
+    summary: 'L3 support for a banking ETL platform, alongside guiding smaller reconciliation and automation projects.',
+    overview: 'Raw data arrives from source systems, is transformed to business requirements and is loaded into Teradata. I support that process in production and guide smaller projects alongside it.',
     role: [
-      'Write SQL queries that load data into Teradata tables and unload data from them.',
-      'Implement scripts for different scenarios, such as an email notification or a status message after a task completes.'
+      'Monitor scheduled jobs in Autosys.',
+      'Write KSH scripts on Linux for file monitoring and alerts.',
+      'Configure NDM nodes for sending and receiving files.',
+      'Guide smaller projects at the same time, including Teradata reconciliation using control figures and tracking automation.'
     ],
-    flow: [['SQL', 'Queries I write'], ['Teradata', 'Load and unload'], ['Script', 'Task completes'], ['Email', 'Notice or status']],
-    stack: ['SQL', 'Teradata', 'Teradata SQL Assistant'],
+    team: 'I work in a team of 6.',
+    flow: [['Monitor', 'Autosys jobs'], ['Fix', 'Minor errors'], ['Deploy', 'Planned changes'], ['Stable process', 'No new incidents']],
+    stack: ['L3 support', 'Autosys', 'KSH scripts', 'Linux', 'NDM file transfer', 'Teradata', 'Ab Initio GDE', 'Guiding projects', 'Git', 'GitHub', 'Harness', 'ALM', 'ServiceNow'],
+    challenges: ['Validating data so that record counts and details match.'],
+    solutions: ['Fixing minor errors, monitoring continuously and deploying changes until the process was stable.'],
+    results: ['No new incidents since the process stabilized.'],
+    learnings: ['Handling several projects at the same time.'],
     note: PRIVATE_NOTE
   },
   {
-    id: 'autosys-scheduling',
-    title: 'Autosys job scheduling',
-    category: 'Operations',
-    domain: 'Banking and financial services',
-    summary: 'Job definitions prepared, deployed to every environment and tracked through their states.',
-    overview: 'A finished ETL artifact still needs to run at the right time in every environment. I prepare the job definitions that make that happen and check how the jobs are doing.',
+    id: 'platform-upgrades',
+    title: 'Offer management platform upgrades',
+    category: 'Platform upgrades',
+    period: '2022 to 2023',
+    domain: BANKING,
+    summary: 'Linux, database and application server upgrades for a platform that helps a bank make offers to its customers.',
+    overview: 'Business users set rules on this platform, view the matching data and use it to make offers to customers. I looked after the servers and software it runs on.',
     role: [
-      'Prepare the JIL (Job Information Language) definitions for each related artifact.',
-      'Deploy the definitions to all environments.',
-      'Check job states in Autosys.'
+      'Installed and upgraded Teradata, Java, Ab Initio and Linux kernel versions on Linux servers.',
+      'Deployed WAR files using IBM WebSphere.',
+      'Configured NDM nodes and ran configuration updates using playbooks.',
+      'Set up release configuration for Ab Initio, Oracle and Teradata.',
+      'Monitored jobs and uploaded test cases to ALM.'
     ],
-    flow: [['ETL artifact', 'Ready to run'], ['JIL', 'Job definition'], ['Deploy', 'All environments'], ['Autosys', 'Runs the job'], ['Job state', 'Checked']],
-    stack: ['Autosys', 'JIL', 'Ab Initio'],
+    team: 'I worked in a team of 30, focused mostly on configuration updates, installations and upgrades.',
+    flow: [['Source data', 'Legacy systems'], ['Platform', 'Receives data'], ['Business rules', 'Set by users'], ['Offers', 'For customers']],
+    stack: ['Linux', 'Apache Tomcat', 'IBM WebSphere', 'Teradata', 'Ab Initio GDE', 'Express>IT (BRE)', 'NDM file transfer', 'Bitbucket', 'Jenkins', 'ALM', 'Autosys', 'ServiceNow'],
+    challenges: ['The platform’s job control center ran on Tomcat servers, which became difficult to maintain.'],
+    solutions: ['Continuous monitoring, regular Tomcat upgrades and moving the other packages to their latest versions.'],
+    results: ['Processes ran without interruption on the upgraded versions.'],
+    learnings: ['Working with Linux configuration the way an administrator does, writing process documents and using QA test metrics.'],
     note: PRIVATE_NOTE
   },
   {
-    id: 'release-management',
-    title: 'Release and change management',
-    category: 'Operations',
-    domain: 'Banking and financial services',
-    summary: 'Change requests that promote code between environments, in line with each sprint.',
-    overview: 'Code moves to each environment through a change request. I raise these when the sprint needs them and follow them until they are done, along with related incidents and requests.',
+    id: 'data-platform-support',
+    title: 'Central data platform support',
+    category: 'Production support',
+    period: '2020 to 2022',
+    domain: BANKING,
+    summary: 'My first project: L3 support for the platform that turns raw banking data into tables and files the business can use.',
+    overview: 'Legacy systems send raw data to a central platform, where Ab Initio transforms it as business users request. The result is loaded into Teradata tables or sent on as files.',
+    objectives: ['Load data as the business requires, without errors or mismatches.'],
     role: [
-      'Create change requests for code promotions to different environments.',
-      'Create, monitor and follow up on incidents and service requests.',
-      'Keep this work in line with the project sprint.'
+      'Monitored scheduled jobs in Autosys.',
+      'Created KSH scripts on Linux for file monitoring and alerts.',
+      'Configured NDM nodes for sending and receiving files.'
     ],
-    flow: [['Sprint work', 'Code to promote'], ['Change request', 'ServiceNow'], ['Follow-up', 'Monitor progress'], ['Promotion', 'Next environment']],
-    stack: ['ServiceNow', 'CI/CD', 'Sprint tracking'],
-    note: PRIVATE_NOTE
-  },
-  {
-    id: 'client-offshore-delivery',
-    title: 'Client and offshore coordination',
-    category: 'Delivery',
-    domain: 'Banking and financial services',
-    summary: 'The daily link between the client and the offshore team, from requirement to status.',
-    overview: 'I work with clients directly and with a team offshore. My job is to keep both sides clear on what is needed, who is doing it and where it stands.',
-    role: [
-      'Talk with clients day to day about workflow, status and future requirements.',
-      'Assign sprint tasks to the offshore team and monitor them against project deadlines.'
-    ],
-    team: 'The offshore team completes the sprint tasks assigned to them. I assign and monitor those tasks and handle day-to-day client coordination.',
-    flow: [['Requirement', 'From the client'], ['Assign', 'Sprint tasks'], ['Monitor', 'Offshore team'], ['Status', 'Back to the client']],
-    stack: ['Direct client interaction', 'Offshore team coordination', 'Sprint tracking'],
+    team: 'I worked in a team of 8.',
+    flow: [['Source data', 'Legacy systems'], ['Transfer', 'NDM nodes'], ['Transform', 'Ab Initio'], ['Deliver', 'Teradata or files']],
+    stack: ['L3 support', 'Autosys', 'KSH scripts', 'Linux', 'NDM file transfer', 'Teradata', 'Ab Initio GDE', 'Tectia', 'ServiceNow'],
+    challenges: ['Some transformations were very large and needed several stages of conversion.'],
+    solutions: ['The team used the platform’s own framework to handle these larger transformations.'],
+    learnings: ['Project guidelines and deadlines, how changes are implemented, how Autosys works and how to write KSH scripts.'],
     note: PRIVATE_NOTE
   }
 ];
@@ -459,7 +474,7 @@ function initProjects() {
 
   /* Each case study has its own address, such as #project-autosys-scheduling. */
   function openCase(p) {
-    $('case-domain').textContent = p.domain || p.category;
+    $('case-domain').textContent = [p.domain || p.category, p.period].filter(Boolean).join(', ');
     $('case-body').replaceChildren(buildCase(p));
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
@@ -479,13 +494,14 @@ function initProjects() {
     const card = el('article', { className: 'card' },
       miniFlow(p.flow && p.flow.length ? p.flow.length : 3),
       el('h3', {}, open),
+      el('p', { className: 'period' }, p.period || ''),
       el('p', {}, p.summary),
-      el('ul', { className: 'badges' }, ...p.stack.map((t) => el('li', {}, t))),
+      el('ul', { className: 'badges' }, ...p.stack.slice(0, 5).map((t) => el('li', {}, t))),
       el('span', { className: 'card-cue' }, 'Read case study'));
     card.lastChild.setAttribute('aria-hidden', 'true');
     /* The first card is wide enough to show its labelled diagram. */
     if (i === 0 && p.flow && p.flow.length) card.prepend(drawFlow(p.flow, false));
-    const text = JSON.stringify([p.title, p.category, p.domain, p.summary, p.overview, p.role, p.stack]).toLowerCase();
+    const text = JSON.stringify([p.title, p.category, p.domain, p.period, p.summary, p.overview, p.role, p.stack]).toLowerCase();
     return { card, text, category: p.category };
   });
   $('cards').append(...cards.map((c) => c.card));

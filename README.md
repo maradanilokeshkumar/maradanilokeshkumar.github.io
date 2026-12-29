@@ -50,9 +50,9 @@ Replace `assets/resume/resume.pdf`, keeping the same name. If its length changes
 1. Open `script.js` and find `const PROJECTS = [`.
 2. Copy one block from `{` to `},` and paste it where you want the card to appear. The first project gets the wide card.
 3. Change the text. Give it a new `id` in lowercase with dashes.
-4. Add any of the optional fields listed above `PROJECTS`: `problem`, `objectives`, `approach`, `challenges`,
+4. Add any of the optional fields listed above `PROJECTS`: `period`, `problem`, `objectives`, `approach`, `challenges`,
    `solutions`, `results`, `learnings`, `images`, `github`, `demo`. Headings appear only for fields you fill in.
-5. If the number of projects changes, update "Five areas of work" in `index.html`.
+5. If the number of projects changes, update "Four projects" and the number under `HIGHLIGHTS` in `index.html`.
 
 ```js
 {
@@ -73,7 +73,7 @@ Replace `assets/resume/resume.pdf`, keeping the same name. If its length changes
 Put text in straight quotes. If the text itself has an apostrophe, use double quotes around it: `"the team's work"`.
 Leave out client names, customer data, internal addresses and source code.
 
-Each case study has its own link, for example `https://maradanilokeshkumar.github.io/#project-teradata-loads`.
+Each case study has its own link, for example `https://maradanilokeshkumar.github.io/#project-data-separation`.
 
 ## Update experience
 
@@ -91,6 +91,9 @@ In `index.html`, find `CERTIFICATIONS AND EDUCATION` and add this line after a c
 ```html
 <p>Issuer, Month Year. <a href="https://...">Verify</a></p>
 ```
+
+To add a new certification, copy a whole `<li>...</li>` line in the same list and change the name.
+Use `<li class="featured">` for a wider card. Then raise the "certifications earned" number under `HIGHLIGHTS`.
 
 ## Add the site to LinkedIn
 
