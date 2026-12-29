@@ -8,6 +8,8 @@ Open `index.html` directly. For an HTTP preview, run `python3 -m http.server 808
 
 The site uses HTML, CSS, vanilla JavaScript and a local copy of Inter under the SIL Open Font License. It has no build step, analytics, third-party scripts or contact backend.
 
+Light mode is the default. A visitor’s explicit theme choice is saved on that device. The portrait frame and data paths animate on entry, then respond to scrolling. Case studies have selectable flow stages. The site respects the device’s reduced motion setting.
+
 ## Public files
 
 | Path | Purpose |
@@ -30,7 +32,7 @@ For a different domain, change the canonical URL, social image addresses and Per
 
 ## Editing
 
-- To add a case, duplicate an article inside `.cases`. Give it a unique `project-` ID, keep its summary and detailed text together, and choose an existing filter group and illustration. Add a filter button if you introduce a new group. The first study has a custom exercise that should only appear once.
+- To add a case, duplicate an article inside `.cases`. Give it a unique `project-` ID, keep its summary and detailed text together, and choose an existing filter group and illustration. Add a filter button if you introduce a new group. Each flow step uses a data-note attribute for its explanation. The first study has a custom exercise that should only appear once.
 - Update roles in `.timeline`. Review the headline, open-to-work status, experience figure, summary, structured data, preview graphic and résumé at the same time.
 - Update credentials in `.certs`. Include dates only when known. Never use a general course description as a personal verification link.
 - To replace the portrait, use a vertical JPG with the face centered and a dark background. Check the crop on a phone. Update the separate sharing graphic as well.
