@@ -230,24 +230,23 @@ function initTheme() {
 function initScene() {
   const header = $('site-header');
   const hero = document.querySelector('.hero');
-  /* The header is orange over the hero and takes the page colours below it. */
+  /* The header is navy over the hero and takes the page colours below it. */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
-      header.classList.toggle('ember', entries[entries.length - 1].isIntersecting);
+      header.classList.toggle('midnight', entries[entries.length - 1].isIntersecting);
     }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
   }
 
   const scene = $('scene');
   if (reducedMotion() || (navigator.connection && navigator.connection.saveData)) return;
   const POSTER = 1.6;     /* the moment in the film that matches the picture */
-  const WAVE = 0.3;       /* where the wave begins */
+  const WAVE = 0.25;      /* where the wave anticipation begins */
   const load = () => {
     const film = el('video', { muted: true, loop: true, playsInline: true, preload: 'auto' });
     film.setAttribute('muted', '');
     film.setAttribute('playsinline', '');
     film.setAttribute('aria-hidden', 'true');
     film.tabIndex = -1;
-    film.src = scene.dataset.film;
     let paused = false;   /* true when the visitor pressed pause */
     let visible = true;
     let ready = false;    /* true once the film is at the picture's moment */
@@ -263,10 +262,18 @@ function initScene() {
       film.classList.add('on');
       $('scene-tools').hidden = false;
     }, { once: true });
-    film.addEventListener('seeked', () => { ready = true; play(); });
-    $('pause').addEventListener('click', () => setPaused(!paused));
+    film.addEventListener('seeked', () => { ready = true; play(); }, { once: true });
+    film.src = scene.dataset.film;
+    $('pause').addEventListener('click', () => {
+      setPaused(!paused);
+      move($('pause'), { transform: ['scale(.88)', 'scale(1)'] }, { bounce: 0.4, duration: 0.35 });
+    });
     $('wave').addEventListener('click', () => {
       setPaused(false);
+      move($('wave'), { transform: ['scale(.93)', 'scale(1)'] }, { bounce: 0.45, duration: 0.4 });
+      if (canMove() && film.animate) {
+        film.animate([{ opacity: 0.72 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+      }
       film.currentTime = WAVE;
     });
     /* Rest while the hero is off screen. */
@@ -334,9 +341,14 @@ function initActiveSection() {
   update();
 }
 
-/* Fade blocks in once as they scroll into view. */
+/* Fade blocks in once as they scroll into view, with subtle child stagger. */
 function initReveal() {
   const blocks = document.querySelectorAll('.reveal');
+  blocks.forEach((b) => {
+    if (b.matches('.stats, .skills, .timeline, .certs, .rows, .cards')) {
+      [...b.children].forEach((child, i) => child.style.setProperty('--i', Math.min(i, 8)));
+    }
+  });
   if (!('IntersectionObserver' in window)) {
     blocks.forEach((b) => b.classList.add('in'));
     return;
@@ -349,6 +361,34 @@ function initReveal() {
     });
   }, { rootMargin: '0px 0px -8% 0px' });
   blocks.forEach((b) => observer.observe(b));
+}
+
+/* Count highlight numbers up smoothly once on entry. */
+function initHighlights() {
+  const stats = document.querySelector('#highlights .stats');
+  if (!stats || reducedMotion() || !('IntersectionObserver' in window)) return;
+  const targets = [...stats.querySelectorAll('dd')].map((dd) => {
+    const raw = dd.textContent.trim();
+    const match = raw.match(/^(\d+)(.*)$/);
+    return match ? { dd, end: Number(match[1]), suffix: match[2], raw } : null;
+  }).filter(Boolean);
+  if (!targets.length) return;
+  const seen = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    seen.disconnect();
+    const start = performance.now();
+    const duration = 750;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      targets.forEach(({ dd, end, suffix, raw }) => {
+        dd.textContent = p >= 1 ? raw : Math.round(end * eased) + suffix;
+      });
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.35 });
+  seen.observe(stats);
 }
 
 /* Keep the year and the years of experience correct without editing. */
@@ -485,15 +525,16 @@ function initGraph() {
       const target = lines[i].findIndex((next) => next.keys.some((key) => line.keys.includes(key)));
       halt.push(move(line.row, { transform: [`translateY(${start[k] - home[k]}px)`, `translateY(${settle[target] - home[k]}px)`], opacity: [1, 0] }));
     });
-    const done = setTimeout(() => old.classList.remove('leaving'), 480);
+    const done = setTimeout(() => old.classList.remove('leaving'), 560);
     halt.push(() => clearTimeout(done));
+    halt.push(move(nodes[i], { transform: ['scale(.95)', 'scale(1)'] }, { bounce: 0.35, duration: 0.38 }));
 
     /* Send one dot along the link for each record. */
     if (i === before + 1) {
       const link = links[before];
       link.querySelectorAll('i').forEach((dot, k) => {
-        halt.push(move(dot, { transform: ['translateX(0px)', `translateX(${link.offsetWidth}px)`], opacity: [1, 1] },
-          { type: 'tween', ease: 'easeInOut', duration: 0.55, delay: k * 0.11 }));
+        halt.push(move(dot, { transform: ['translateX(0px)', `translateX(${link.offsetWidth}px)`], opacity: [0, 1, 1, 0] },
+          { type: 'tween', ease: 'easeInOut', duration: 0.62, delay: k * 0.1 }));
       });
     }
   }
@@ -600,14 +641,20 @@ function drawFlow(steps, down) {
 /* Draw a diagram step by step: each box appears, then the wire to the next. */
 function playFlow(art) {
   if (!art || !canMove()) return;
+  const boxes = [...art.querySelectorAll('.box')];
   const wires = [...art.querySelectorAll('.wire')];
-  art.querySelectorAll('.box').forEach((box, i) => {
-    move(box, { opacity: [0, 1], transform: ['scale(.9)', 'scale(1)'] }, { delay: i * 0.22, duration: 0.45 });
+  boxes.forEach((b) => { b.style.opacity = '0'; });
+  wires.forEach((w) => {
+    w.setAttribute('pathLength', '1');
+    w.style.strokeDasharray = '1 1';
+    w.style.strokeDashoffset = '1';
+  });
+  boxes.forEach((box, i) => {
+    move(box, { opacity: [0, 1], transform: ['scale(.88)', 'scale(1)'] }, { delay: i * 0.18, duration: 0.44 });
     const wire = wires[i];
     if (!wire) return;
-    wire.setAttribute('pathLength', '1');
     move(wire, { strokeDasharray: ['1 1', '1 1'], strokeDashoffset: ['1', '0'] },
-      { type: 'tween', ease: 'easeOut', duration: 0.22, delay: i * 0.22 + 0.16 });
+      { type: 'tween', ease: 'easeOut', duration: 0.22, delay: i * 0.18 + 0.14 });
   });
 }
 
@@ -724,6 +771,8 @@ function initProjects() {
 
   function update() {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const grid = $('cards');
+    if (ready) grid.classList.remove('reveal', 'in');
     const spots = new Map(cards.filter((c) => !c.card.hidden).map((c) => [c.card, c.card.getBoundingClientRect()]));
     halt.forEach((end) => end());
     halt = [];
@@ -734,7 +783,7 @@ function initProjects() {
       if (match) shown += 1;
     });
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(categories[i] === category)));
-    $('cards').classList.toggle('filtered', shown < cards.length);
+    grid.classList.toggle('filtered', shown < cards.length);
     $('count').textContent = shown === cards.length
       ? 'Showing all ' + shown
       : 'Showing ' + shown + ' of ' + cards.length;
@@ -829,4 +878,5 @@ start('career graph', initGraph);
 start('navigation', initActiveSection);
 start('reveal', initReveal);
 start('dates', initDates);
+start('highlights counter', initHighlights);
 start('copy button', initCopy);

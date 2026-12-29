@@ -39,7 +39,7 @@ every match. LinkedIn needs these full addresses to show the preview picture. Al
 
 Browsers keep saved copies of a site for about ten minutes. If one shows the new page with an old saved `style.css`, the layout looks broken.
 
-When you change `style.css` or `script.js`, open `index.html`, find the three places that say `?v=4`, and raise the number in all of them (`?v=5`, then `?v=6`). Upload `index.html` together with the changed file.
+When you change `style.css`, `script.js` or the character files in `assets/video`, open `index.html`, find every place that says `?v=7`, and raise the number in all of them (`?v=8`, then `?v=9`). Upload `index.html` together with the changed file.
 
 ## Change the photograph
 
