@@ -7,11 +7,14 @@ A static website built with HTML, CSS and JavaScript. There is nothing to instal
 | `index.html` | Page text, experience, skills, certifications, education, contact |
 | `script.js` | Projects and career graph records (section 1), then the code |
 | `style.css` | Design. Colours are at the top |
-| `assets/images/profile.jpg` | Photograph |
+| `assets/images/profile.jpg` | Photograph in About me, 880 x 1100 |
+| `assets/video/hero.mp4` | The animated character at the top of the page |
+| `assets/video/hero.jpg` | Still picture of the character, shown while the film loads |
 | `assets/images/social-preview.png` | Picture shown when the link is shared, 1200 x 630 |
 | `assets/images/projects/` | Project screenshots |
 | `assets/resume/resume.pdf` | Resume |
 | `assets/icons/` | Browser tab and phone icons |
+| `assets/js/motion.min.js` | Motion, the animation library behind Framer Motion. Do not edit |
 | `.nojekyll` | Tells GitHub Pages to publish the files as they are |
 
 To preview on your computer, double-click `index.html`.
@@ -50,7 +53,7 @@ Replace `assets/resume/resume.pdf`, keeping the same name. If its length changes
 1. Open `script.js` and find `const PROJECTS = [`.
 2. Copy one block from `{` to `},` and paste it where you want the card to appear. The first project gets the wide card.
 3. Change the text. Give it a new `id` in lowercase with dashes.
-4. Add any of the optional fields listed above `PROJECTS`: `period`, `problem`, `objectives`, `approach`, `challenges`,
+4. Add any of the optional fields listed above `PROJECTS`: `guided` (work you guided), `shared` (team work), `period`, `problem`, `objectives`, `approach`, `challenges`,
    `solutions`, `results`, `learnings`, `images`, `github`, `demo`. Headings appear only for fields you fill in.
 5. If the number of projects changes, update "Four projects" and the number under `HIGHLIGHTS` in `index.html`.
 
@@ -95,6 +98,19 @@ In `index.html`, find `CERTIFICATIONS AND EDUCATION` and add this line after a c
 To add a new certification, copy a whole `<li>...</li>` line in the same list and change the name.
 Use `<li class="featured">` for a wider card. Then raise the "certifications earned" number under `HIGHLIGHTS`.
 
+## Change your phone numbers
+
+In `index.html`, search for `class="phones"`. Edit each number twice: in `href="tel:..."` with no spaces, and in the text
+that visitors see. To remove a number, delete its whole `<li>...</li>` line.
+
+## Animations
+
+They run by themselves and use whatever you put in `ROLES` and `PROJECTS`. Visitors who ask their device for less motion
+do not see them: they get a still picture of the character instead. The site also works normally if
+`assets/js/motion.min.js` is missing.
+
+The character is a cartoon made for this site. **Say hi** makes him wave, and the button next to it pauses him.
+
 ## Add the site to LinkedIn
 
 1. **Contact info:** open your profile, choose **Contact info**, edit it, and add the address under **Website**.
@@ -106,9 +122,9 @@ LinkedIn moves its menus from time to time, so the names may differ slightly.
 
 ## Checklist before sharing
 
-- [ ] Your photograph shows instead of the LK initials
+- [ ] Your photograph shows under About me, and the character waves at the top
 - [ ] The resume opens, downloads, and contains only details you want public
-- [ ] Email Me, Copy email address, LinkedIn and GitHub work
+- [ ] Email Me, Copy email address, LinkedIn and GitHub work, and both phone numbers are correct
 - [ ] Every menu link goes to its section, on a computer and on a phone
 - [ ] Every project opens, and closes with the X, Escape or a click outside
 - [ ] Project search and each filter work

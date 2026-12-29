@@ -6,9 +6,9 @@
   <title>Maradani Lokesh Kumar | IT Analyst, ETL and Data Operations</title>
   <meta name="description" content="IT Analyst in Mexico City. L3 production support, Linux upgrades, shell scripting and data validation for banking ETL platforms at Tata Consultancy Services since 2020.">
   <meta name="author" content="Maradani Lokesh Kumar">
-  <meta name="theme-color" content="#0b1f3a">
+  <meta name="theme-color" content="#a5522c">
 
-  <!-- Link preview for LinkedIn. These four addresses must be full https:// links.
+  <!-- Link preview for LinkedIn. These addresses, and the two below under "Person", must be full https:// links.
        If your site address changes, update it here (see README.md). -->
   <link rel="canonical" href="https://maradanilokeshkumar.github.io/">
   <meta property="og:url" content="https://maradanilokeshkumar.github.io/">
@@ -39,8 +39,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=Libre+Caslon+Condensed:wght@400..600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <!-- Motion (the library behind Framer Motion). The site still works without it. -->
+  <script src="assets/js/motion.min.js" defer></script>
   <script src="script.js" defer></script>
 
   <script type="application/ld+json">
@@ -50,6 +52,7 @@
     "name": "Maradani Lokesh Kumar",
     "jobTitle": "IT Analyst",
     "url": "https://maradanilokeshkumar.github.io/",
+    "image": "https://maradanilokeshkumar.github.io/assets/images/profile.jpg",
     "worksFor": { "@type": "Organization", "name": "Tata Consultancy Services" },
     "address": { "@type": "PostalAddress", "addressLocality": "Mexico City", "addressCountry": "MX" },
     "sameAs": ["https://www.linkedin.com/in/maradanilokeshkumar/", "https://github.com/maradanilokeshkumar"]
@@ -78,6 +81,10 @@
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21.5l5-2.7 5 2.7-1.5-7.5M9.7 9l1.6 1.6 3-3.1"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM18.5 15.5v5M16 18h5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.4 7-11.7a7 7 0 1 0-14 0c0 5.3 7 11.7 7 11.7z"/><circle cx="12" cy="9.8" r="2.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 20h15"/></symbol>
@@ -87,7 +94,7 @@
 </svg>
 
 <!-- ============ NAVIGATION ============ -->
-<header class="site-header navy" id="site-header">
+<header class="site-header ember" id="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top">Lokesh Kumar</a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -115,47 +122,40 @@
 <main id="main" tabindex="-1">
 
   <!-- ============ HERO ============ -->
-  <section class="hero navy" aria-labelledby="name">
+  <section class="hero ember" aria-labelledby="name">
+    <!-- The animated character. The picture shows first; script.js adds the film over it. -->
+    <div class="scene" id="scene" data-film="assets/video/hero.mp4">
+      <img src="assets/video/hero.jpg" width="1600" height="900" alt="A 3D cartoon of Lokesh waving beside a desk with two monitors" fetchpriority="high">
+    </div>
     <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-text">
-          <h1 id="name">Maradani <span>Lokesh Kumar</span></h1>
-          <p class="role">IT Analyst, ETL and Data Operations</p>
-          <p class="pitch">I keep banking data platforms running. At Tata Consultancy Services since 2020, I’ve handled L3 support, Linux upgrades, automation scripts and data validation. Open to data and database roles.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#projects">View Projects</a>
-            <a class="btn" href="assets/resume/resume.pdf" download="Maradani_Lokesh_Kumar_Resume.pdf">Download Resume</a>
-            <a class="btn" href="#contact">Contact Me</a>
-            <span class="socials">
-              <a class="icon-btn" href="https://www.linkedin.com/in/maradanilokeshkumar/" target="_blank" rel="noopener me" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-              <a class="icon-btn" href="https://github.com/maradanilokeshkumar" target="_blank" rel="noopener me" aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
-            </span>
-          </div>
+      <div class="hero-text">
+        <h1 id="name">Maradani <span>Lokesh Kumar</span></h1>
+        <p class="role">IT Analyst, ETL and Data Operations</p>
+        <p class="pitch">I keep banking data platforms running. At Tata Consultancy Services since 2020, I’ve handled L3 support, Linux upgrades, automation scripts and data validation. Open to data and database roles.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn" href="assets/resume/resume.pdf" download="Maradani_Lokesh_Kumar_Resume.pdf">Download Resume</a>
+          <a class="btn" href="#contact">Contact Me</a>
+          <span class="socials">
+            <a class="icon-btn" href="https://www.linkedin.com/in/maradanilokeshkumar/" target="_blank" rel="noopener me" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a class="icon-btn" href="https://github.com/maradanilokeshkumar" target="_blank" rel="noopener me" aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+          </span>
         </div>
-        <!-- To change the photograph, replace assets/images/profile.jpg (see README.md). -->
-        <img class="portrait" src="assets/images/profile.jpg" width="800" height="1000" alt="Maradani Lokesh Kumar" fetchpriority="high">
       </div>
-
-      <!-- Career graph. Its records come from ROLES at the top of script.js. -->
-      <div class="graph" id="graph" hidden>
-        <div class="graph-head">
-          <div>
-            <h2>My career, run through an ETL graph</h2>
-            <p>Select a step to see what it does to the records.</p>
-          </div>
-          <button class="btn btn-small" id="run" type="button">Run graph</button>
-        </div>
-        <div class="flow" id="flow" role="tablist" aria-label="ETL graph steps"></div>
-        <div class="panels" id="panels"></div>
-      </div>
+    </div>
+    <div class="scene-tools" id="scene-tools" hidden>
+      <button class="btn btn-small" id="wave" type="button">Say hi</button>
+      <button class="icon-btn" id="pause" type="button" aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use id="pause-icon" href="#i-pause"/></svg></button>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
   <section class="section" id="about">
-    <div class="wrap split">
-      <h2>About me</h2>
-      <div class="prose reveal">
+    <div class="wrap about">
+      <!-- To change the photograph, replace assets/images/profile.jpg (see README.md). -->
+      <div class="photo reveal"><img src="assets/images/profile.jpg" width="880" height="1100" alt="Maradani Lokesh Kumar" loading="lazy" decoding="async"></div>
+      <div class="prose">
+        <h2>About me</h2>
         <p class="large">I look after the systems that move banking data, so it arrives complete, correct and on time.</p>
         <p>I studied mechanical engineering, then joined Tata Consultancy Services in Hyderabad as a software engineer in February 2020. Since May 2022 I’ve worked from Mexico City, first as a Lead System Engineer and now as an IT Analyst.</p>
         <p>I started in L3 production support for an ETL platform built on Ab Initio and Teradata. From there I moved into Linux upgrades and releases, then led pre-validation testing for one platform in a large data separation program. Today I handle L3 support and guide smaller automation projects alongside it.</p>
@@ -186,7 +186,7 @@
     <div class="wrap split">
       <div>
         <h2>Technical skills</h2>
-        <p class="lead js-only">Select a teal badge to see the work where I use it.</p>
+        <p class="lead js-only">Select an orange badge to see the work where I use it.</p>
       </div>
       <dl class="skills reveal">
         <div>
@@ -199,7 +199,7 @@
         </div>
         <div>
           <dt><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Linux and scripting</dt>
-          <dd><ul class="badges"><li>Linux</li><li>KSH scripts</li><li>NDM file transfer</li><li>Tectia</li><li>Python</li><li>C</li></ul></dd>
+          <dd><ul class="badges"><li>Linux</li><li>KSH scripts</li><li>Automation</li><li>NDM file transfer</li><li>Tectia</li><li>Python</li><li>C</li></ul></dd>
         </div>
         <div>
           <dt><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg>Servers and release</dt>
@@ -228,12 +228,25 @@
   <!-- ============ EXPERIENCE ============
        To add a role: copy one <li>, put it first, and move class="now" to it.
        Also add it to ROLES in script.js, which feeds the career graph. -->
-  <section class="section" id="experience">
-    <div class="wrap split">
-      <div>
-        <h2>Experience</h2>
-        <p class="lead">Tata Consultancy Services, February 2020 to present</p>
+  <section class="section tinted" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lead">Tata Consultancy Services, February 2020 to present</p>
+      <!-- Career graph. Its records come from ROLES at the top of script.js. -->
+      <div class="graph night" id="graph" hidden>
+        <div class="graph-head">
+          <div>
+            <h3>My career, run through an ETL graph</h3>
+            <p>Select a step to see what it does to the records.</p>
+          </div>
+          <button class="btn btn-small" id="run" type="button">Run graph</button>
+        </div>
+        <div class="flow" id="flow" role="tablist" aria-label="ETL graph steps"></div>
+        <div class="panels" id="panels"></div>
       </div>
+    </div>
+    <div class="wrap split">
+      <h3 class="split-title">Roles</h3>
       <div>
         <ol class="timeline reveal">
           <li class="now">
@@ -256,23 +269,37 @@
           </li>
         </ol>
 
-        <h3 class="sub">What I’ve done across these roles</h3>
+      </div>
+    </div>
+    <div class="wrap split">
+      <h3 class="split-title">What I’ve done across these roles</h3>
+      <div>
         <div class="folds">
           <details open>
             <summary>Supporting ETL in production</summary>
             <ul>
-              <li>Monitor scheduled jobs in Autosys and work incidents and changes through ServiceNow.</li>
+              <li>Monitor batch jobs in Autosys, fix failures and document the causes.</li>
+              <li>Work incidents and changes through ServiceNow.</li>
               <li>Write KSH scripts on Linux that watch for files and send alerts.</li>
               <li>Configure NDM nodes to send and receive files between systems.</li>
             </ul>
             <p class="tools">Tools: Autosys, KSH, Linux, NDM, ServiceNow, Teradata</p>
           </details>
           <details>
+            <summary>Automating routine work</summary>
+            <ul>
+              <li>Automated the cleanup of leftover scripts after server reboots, to prevent incidents.</li>
+              <li>Automated log cleanup to free up server space.</li>
+              <li>Automated file arrival and validation checks before data loads.</li>
+              <li>Guided the automation of a monthly report and of Autosys job comparisons between environments.</li>
+            </ul>
+          </details>
+          <details>
             <summary>Upgrading and releasing</summary>
             <ul>
               <li>Installed and upgraded Teradata, Java, Ab Initio and Linux packages on servers.</li>
               <li>Deployed WAR files on IBM WebSphere and kept Tomcat servers up to date.</li>
-              <li>Raise and follow up on change requests for code promotions between environments.</li>
+              <li>Raise change requests for code promotions and follow them through to post-release validation.</li>
             </ul>
             <p class="tools">Tools: Linux, Tomcat, WebSphere, Jenkins, Bitbucket, Harness, ALM</p>
           </details>
@@ -282,7 +309,7 @@
               <li>Led pre-validation testing for one platform in a large data separation program.</li>
               <li>Guide smaller projects in Teradata reconciliation and tracking automation.</li>
               <li>Coordinate with clients day to day, and assign and monitor offshore sprint tasks.</li>
-              <li>Write technical and process documentation.</li>
+              <li>Write user manuals for the processes we build and knowledge articles for the support team.</li>
             </ul>
           </details>
         </div>
@@ -292,7 +319,7 @@
 
   <!-- ============ PROJECTS ============
        Cards and case studies are built from the PROJECTS list in script.js. -->
-  <section class="section tinted" id="projects">
+  <section class="section night" id="projects">
     <div class="wrap">
       <h2>Projects</h2>
       <p class="lead">Four projects for banking clients at Tata Consultancy Services. Client and internal system names stay private, so each case study covers the problem, my part, the hardest challenge and what came of it.</p>
@@ -379,14 +406,19 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="section navy contact" id="contact">
+  <section class="section ember contact" id="contact">
     <div class="wrap">
       <h2>Hiring for a data or database role?</h2>
-      <p class="lead">Send me the details by email or message me on LinkedIn.</p>
+      <p class="lead">Send me the details by email, call me, or message me on LinkedIn.</p>
       <p class="email" id="email">maradanilokeshkumar@gmail.com</p>
+      <!-- To change a number, edit it twice: in href (no spaces) and in the text. -->
+      <ul class="phones">
+        <li><a href="tel:+525574990104"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="visually-hidden">Call </span>+52 55 7499 0104</a> <span>Mexico</span></li>
+        <li><a href="tel:+917680878979"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="visually-hidden">Call </span>+91 76808 78979</a> <span>India</span></li>
+      </ul>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:maradanilokeshkumar@gmail.com?subject=Role%20for%20Lokesh"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email Me</a>
-        <button class="btn js-only" id="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy email address</button>
+        <button class="btn js-only" id="copy" type="button"><svg class="icon" aria-hidden="true"><use id="copy-icon" href="#i-copy"/></svg>Copy email address</button>
         <a class="btn" href="https://www.linkedin.com/in/maradanilokeshkumar/" target="_blank" rel="noopener me"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a class="btn" href="https://github.com/maradanilokeshkumar" target="_blank" rel="noopener me"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
@@ -397,7 +429,7 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer navy">
+<footer class="site-footer ember">
   <div class="wrap">
     <p>© <span id="year">2026</span> Maradani Lokesh Kumar</p>
     <ul>
@@ -415,6 +447,7 @@
     <button class="icon-btn" id="case-close" type="button" aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <div class="case-body" id="case-body"></div>
+  <nav class="case-nav" id="case-nav" aria-label="Other case studies"></nav>
 </dialog>
 </body>
 </html>

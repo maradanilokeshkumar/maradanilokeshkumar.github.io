@@ -22,7 +22,9 @@ const ROLES = [
      overview      text   Project overview
      problem       text   Business problem
      objectives    list   Project objectives
-     role          list   My part
+     role          list   My part (what you did yourself)
+     guided        list   What I guided
+     shared        list   What we did as a team
      team          text   Team and individual work
      flow          list   Diagram steps: ['Label', 'Short note']
      approach      list   Implementation approach
@@ -51,12 +53,23 @@ const PROJECTS = [
     role: [
       'Planned the pre-validation testing for the platform, set its strategy and led its execution.',
       'Worked on segregating the platform’s Teradata tables.',
+      'Automated the checks that files had arrived and were valid before each data load.',
       'Created report scripts that emailed the execution results.',
-      'Handled change deployments.'
+      'Raised change requests, handled deployments and followed them through to post-release validation.'
+    ],
+    guided: [
+      'Automating the comparison of Autosys job definitions between environments.',
+      'Building and testing an Ab Initio graph that compares table structures.',
+      'Analyzing the impact of code changes, to keep two environments in sync.'
+    ],
+    shared: [
+      'Automated the comparison of Teradata table structures between environments.',
+      'Developed and tested scripts that compare record counts with a baseline.',
+      'Documented failures found in test environments so they were not repeated.'
     ],
     team: 'This was a large team effort across many systems. I led the validation work for one platform.',
     flow: [['Shared data', 'Combined tables'], ['Segregate', 'By the guidelines'], ['Validate', 'Counts and details'], ['Report', 'Results by email'], ['Separate flow', 'Dedicated data']],
-    stack: ['Teradata', 'Data validation', 'Leading validation', 'Ab Initio GDE', 'Autosys', 'NDM file transfer', 'Bitbucket', 'Jenkins', 'ALM', 'ServiceNow', 'Change management'],
+    stack: ['Teradata', 'Data validation', 'Leading validation', 'Ab Initio GDE', 'Autosys', 'NDM file transfer', 'Bitbucket', 'Jenkins', 'ALM', 'ServiceNow', 'Change management', 'Automation'],
     challenges: ['Validating the data on both sides: record counts and details had to match for each organization’s customers.'],
     solutions: ['We checked counts and details as a team and kept backup options ready for immediate use.'],
     results: ['The separation was completed on the legal date, with only very minor issues.'],
@@ -72,14 +85,27 @@ const PROJECTS = [
     summary: 'L3 support for a banking ETL platform, alongside guiding smaller reconciliation and automation projects.',
     overview: 'Raw data arrives from source systems, is transformed to business requirements and is loaded into Teradata. I support that process in production and guide smaller projects alongside it.',
     role: [
-      'Monitor scheduled jobs in Autosys.',
+      'Monitor batch jobs in Autosys, fix failures and document the causes.',
       'Write KSH scripts on Linux for file monitoring and alerts.',
+      'Automated the cleanup of leftover scripts after server reboots, to prevent incidents.',
+      'Automated log cleanup to free up server space.',
       'Configure NDM nodes for sending and receiving files.',
-      'Guide smaller projects at the same time, including Teradata reconciliation using control figures and tracking automation.'
+      'Created user manuals for the processes we built, and knowledge articles for the support team.'
+    ],
+    guided: [
+      'Smaller projects, including Teradata reconciliation using control figures and tracking automation.',
+      'Automating a monthly report that had been shared by hand.',
+      'Resolving monthly scheduling issues caused by holidays.'
+    ],
+    shared: [
+      'Investigated rejected, duplicate and mismatched records to find the root cause.',
+      'Analyzed data issues reported by business users.',
+      'Created a check that finds missing reference data at month end.',
+      'Reviewed the impact of inactive jobs and retired those no longer needed.'
     ],
     team: 'I work in a team of 6.',
     flow: [['Monitor', 'Autosys jobs'], ['Fix', 'Minor errors'], ['Deploy', 'Planned changes'], ['Stable process', 'No new incidents']],
-    stack: ['L3 support', 'Autosys', 'KSH scripts', 'Linux', 'NDM file transfer', 'Teradata', 'Ab Initio GDE', 'Guiding projects', 'Git', 'GitHub', 'Harness', 'ALM', 'ServiceNow'],
+    stack: ['L3 support', 'Autosys', 'KSH scripts', 'Linux', 'NDM file transfer', 'Teradata', 'Ab Initio GDE', 'Guiding projects', 'Git', 'GitHub', 'Harness', 'ALM', 'ServiceNow', 'Automation', 'Technical documentation'],
     challenges: ['Validating data so that record counts and details match.'],
     solutions: ['Fixing minor errors, monitoring continuously and deploying changes until the process was stable.'],
     results: ['No new incidents since the process stabilized.'],
@@ -149,6 +175,22 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+/* Animation helpers, built on Motion (assets/js/motion.min.js).
+   Nothing moves if Motion is missing or the visitor prefers less motion. */
+const canMove = () => Boolean(window.Motion) && !reducedMotion();
+const SPRING = { duration: 0.5, bounce: 0.18 };
+
+/* Animate one element, then remove the inline styles so the CSS is back in
+   charge. Returns a function that stops the animation early. */
+function move(node, keyframes, options = {}) {
+  if (!canMove()) return () => {};
+  const clear = () => Object.keys(keyframes).forEach((key) => { node.style[key] = ''; });
+  let live = true;
+  const controls = Motion.animate(node, keyframes, { type: Motion.spring, ...SPRING, ...options });
+  controls.finished.then(() => { if (live) { live = false; clear(); } }, () => {});
+  return () => { if (live) { live = false; controls.cancel(); clear(); } };
+}
+
 /* Run each feature separately, so a fault in one never breaks the others. */
 function start(name, fn) {
   try { fn(); } catch (error) { console.error('Portfolio: ' + name + ' did not start.', error); }
@@ -162,12 +204,81 @@ function initTheme() {
   const button = $('theme');
   const label = () => button.setAttribute('aria-label',
     root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  button.addEventListener('click', () => {
+  const change = () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
     label();
+  };
+  /* The new theme spreads out from the button, where the browser supports it. */
+  button.addEventListener('click', () => {
+    if (!document.startViewTransition || reducedMotion()) { change(); return; }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(change).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 450, easing: 'cubic-bezier(.3, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => { /* interrupted: the theme has still changed */ });
   });
   label();
+}
+
+/* The hero character. The picture is always there; the film is added over it
+   once the page has loaded, unless the visitor prefers less motion or data. */
+function initScene() {
+  const header = $('site-header');
+  const hero = document.querySelector('.hero');
+  /* The header is orange over the hero and takes the page colours below it. */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      header.classList.toggle('ember', entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+  }
+
+  const scene = $('scene');
+  if (reducedMotion() || (navigator.connection && navigator.connection.saveData)) return;
+  const POSTER = 1.6;     /* the moment in the film that matches the picture */
+  const WAVE = 0.3;       /* where the wave begins */
+  const load = () => {
+    const film = el('video', { muted: true, loop: true, playsInline: true, preload: 'auto' });
+    film.setAttribute('muted', '');
+    film.setAttribute('playsinline', '');
+    film.setAttribute('aria-hidden', 'true');
+    film.tabIndex = -1;
+    film.src = scene.dataset.film;
+    let paused = false;   /* true when the visitor pressed pause */
+    let visible = true;
+    const play = () => { if (!paused && visible) film.play().catch(() => { /* the picture stays */ }); };
+    const setPaused = (value) => {
+      paused = value;
+      $('pause').setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      $('pause-icon').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      if (paused) film.pause(); else play();
+    };
+    film.addEventListener('loadedmetadata', () => { film.currentTime = POSTER; }, { once: true });
+    film.addEventListener('playing', () => {
+      film.classList.add('on');
+      $('scene-tools').hidden = false;
+    }, { once: true });
+    film.addEventListener('seeked', play);
+    $('pause').addEventListener('click', () => setPaused(!paused));
+    $('wave').addEventListener('click', () => {
+      setPaused(false);
+      film.currentTime = WAVE;
+    });
+    /* Rest while the hero is off screen. */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        if (visible) play(); else film.pause();
+      }).observe(scene);
+    }
+    scene.append(film);
+  };
+  if (document.readyState === 'complete') load();
+  else addEventListener('load', load, { once: true });
 }
 
 function initMenu() {
@@ -191,7 +302,17 @@ function initMenu() {
 function initActiveSection() {
   const links = [...document.querySelectorAll('.nav a')];
   const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const mark = el('li', { className: 'nav-mark' });
+  mark.setAttribute('role', 'presentation');
+  document.querySelector('.nav ul').append(mark);
   let queued = false;
+  /* Slide the underline to the current link. */
+  const place = (link) => {
+    mark.classList.toggle('on', Boolean(link));
+    if (!link) return;
+    mark.style.width = link.offsetWidth + 'px';
+    mark.style.transform = `translateX(${link.parentElement.offsetLeft}px)`;
+  };
   const update = () => {
     queued = false;
     const line = innerHeight * 0.35;
@@ -203,10 +324,12 @@ function initActiveSection() {
       if (i === current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    place(links[current]);
   };
-  addEventListener('scroll', () => {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  }, { passive: true });
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  if (document.fonts) document.fonts.ready.then(queue);
   update();
 }
 
@@ -250,8 +373,8 @@ function initGraph() {
     const [y, m] = s.split('-').map(Number);
     return y * 12 + m - 1;
   };
-  const show = (m) => MONTHS[m % 12] + ' ' + Math.floor(m / 12);
-  const until = (r) => (r.open ? 'Present' : show(r.to));
+  const month = (m) => MONTHS[m % 12] + ' ' + Math.floor(m / 12);
+  const until = (r) => (r.open ? 'Present' : month(r.to));
   const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
   const span = (n) => [
     Math.floor(n / 12) && plural(Math.floor(n / 12), 'year'),
@@ -259,7 +382,7 @@ function initGraph() {
   ].filter(Boolean).join(' ');
 
   const reformatted = ROLES.map((r) => (
-    { title: r.title, city: r.city, from: toMonth(r.start), to: toMonth(r.end), open: !r.end }));
+    { keys: [r.start], title: r.title, city: r.city, from: toMonth(r.start), to: toMonth(r.end), open: !r.end }));
   const sorted = [...reformatted].sort((a, b) => a.city.localeCompare(b.city) || a.from - b.from);
   const rolled = [];
   sorted.forEach((r) => {
@@ -268,25 +391,27 @@ function initGraph() {
       last.to = Math.max(last.to, r.to);
       last.open = last.open || r.open;
       last.roles += 1;
+      last.keys.push(...r.keys);
     } else {
-      rolled.push({ city: r.city, from: r.from, to: r.to, open: r.open, roles: 1 });
+      rolled.push({ keys: [...r.keys], city: r.city, from: r.from, to: r.to, open: r.open, roles: 1 });
     }
   });
 
+  /* "from" lists the records behind each row, so rows can be followed between steps. */
   const steps = [
-    { name: 'Input', text: 'My roles at Tata Consultancy Services, as raw records.',
+    { name: 'Input', from: reformatted, text: 'My roles at Tata Consultancy Services, as raw records.',
       head: ['Role', 'City', 'Start', 'End'],
       rows: ROLES.map((r) => [r.title, r.city, r.start, r.end || 'null']) },
-    { name: 'Reformat', text: 'Turns raw dates into readable months and fills the empty end date.',
+    { name: 'Reformat', from: reformatted, text: 'Turns raw dates into readable months and fills the empty end date.',
       head: ['Role', 'City', 'From', 'To'],
-      rows: reformatted.map((r) => [r.title, r.city, show(r.from), until(r)]) },
-    { name: 'Sort', text: 'Orders records by city, then start date, ready for the rollup.',
+      rows: reformatted.map((r) => [r.title, r.city, month(r.from), until(r)]) },
+    { name: 'Sort', from: sorted, text: 'Orders records by city, then start date, ready for the rollup.',
       head: ['Role', 'City', 'From', 'To'],
-      rows: sorted.map((r) => [r.title, r.city, show(r.from), until(r)]) },
-    { name: 'Rollup', text: 'Groups by city, keeping the earliest start and latest end.',
+      rows: sorted.map((r) => [r.title, r.city, month(r.from), until(r)]) },
+    { name: 'Rollup', from: rolled, text: 'Groups by city, keeping the earliest start and latest end.',
       head: ['City', 'Roles', 'From', 'To'],
-      rows: rolled.map((r) => [r.city, r.roles, show(r.from), until(r)]) },
-    { name: 'Output', text: 'Where I have worked, and for how long.',
+      rows: rolled.map((r) => [r.city, r.roles, month(r.from), until(r)]) },
+    { name: 'Output', from: rolled, text: 'Where I have worked, and for how long.',
       head: ['City', 'Roles', 'Time'],
       rows: rolled.map((r) => [r.city, r.roles, span(r.to - r.from + 1)]) }
   ];
@@ -296,12 +421,16 @@ function initGraph() {
   const links = [];
   const sheets = [];
   const last = steps.length - 1;
+  const lines = [];
   let timer = null;
+  let current = 0;
+  let halt = [];
   const stop = () => { clearTimeout(timer); timer = null; };
 
   steps.forEach((step, i) => {
     if (i) {
-      const link = el('div', { className: 'link' }, el('span', {}, steps[i - 1].rows.length + ' records'));
+      const link = el('div', { className: 'link' }, el('span', {}, steps[i - 1].rows.length + ' records'),
+        ...steps[i - 1].rows.map(() => el('i')));
       link.setAttribute('role', 'presentation');
       flow.append(link);
       links.push(link);
@@ -317,10 +446,11 @@ function initGraph() {
     const headRow = table.createTHead().insertRow();
     step.head.forEach((h) => headRow.append(el('th', { scope: 'col' }, h)));
     const body = table.createTBody();
-    step.rows.forEach((cells) => {
+    lines.push(step.rows.map((cells, k) => {
       const row = body.insertRow();
       cells.forEach((c) => { row.insertCell().textContent = c; });
-    });
+      return { row, keys: step.from[k].keys };
+    }));
     const sheet = el('div', { className: 'panel', id: 'records-' + i }, el('p', {}, step.text), table);
     sheet.setAttribute('role', 'tabpanel');
     sheet.setAttribute('aria-labelledby', 'step-' + i);
@@ -328,7 +458,46 @@ function initGraph() {
     sheets.push(sheet);
   });
 
+  /* Carry each record from its old row to its new one: Sort reorders them and
+     Rollup merges them. Positions are read first, so a click part-way through
+     continues from wherever the rows are. */
   function select(i) {
+    const before = current;
+    const top = (line) => line.row.getBoundingClientRect().top;
+    const start = lines[before].map(top);
+    halt.forEach((end) => end());
+    halt = [];
+    sheets.forEach((sheet) => sheet.classList.remove('leaving'));
+    show(i);
+    current = i;
+    if (i === before || !canMove()) return;
+
+    const settle = lines[i].map(top);
+    const home = lines[before].map(top);
+    lines[i].forEach((line, k) => {
+      const source = lines[before].findIndex((old) => old.keys.some((key) => line.keys.includes(key)));
+      halt.push(move(line.row, { transform: [`translateY(${start[source] - settle[k]}px)`, 'translateY(0px)'], opacity: [0, 1] }));
+    });
+    const old = sheets[before];
+    old.classList.add('leaving');
+    lines[before].forEach((line, k) => {
+      const target = lines[i].findIndex((next) => next.keys.some((key) => line.keys.includes(key)));
+      halt.push(move(line.row, { transform: [`translateY(${start[k] - home[k]}px)`, `translateY(${settle[target] - home[k]}px)`], opacity: [1, 0] }));
+    });
+    const done = setTimeout(() => old.classList.remove('leaving'), 480);
+    halt.push(() => clearTimeout(done));
+
+    /* Send one dot along the link for each record. */
+    if (i === before + 1) {
+      const link = links[before];
+      link.querySelectorAll('i').forEach((dot, k) => {
+        halt.push(move(dot, { transform: ['translateX(0px)', `translateX(${link.offsetWidth}px)`], opacity: [1, 1] },
+          { type: 'tween', ease: 'easeInOut', duration: 0.55, delay: k * 0.11 }));
+      });
+    }
+  }
+
+  function show(i) {
     nodes.forEach((node, k) => {
       node.setAttribute('aria-selected', String(k === i));
       node.tabIndex = k === i ? 0 : -1;
@@ -344,7 +513,7 @@ function initGraph() {
     let i = 0;
     (function next() {
       select(i);
-      if (i++ < last) timer = setTimeout(next, 1000);
+      if (i++ < last) timer = setTimeout(next, 1300);
     })();
   }
 
@@ -427,6 +596,20 @@ function drawFlow(steps, down) {
   return art;
 }
 
+/* Draw a diagram step by step: each box appears, then the wire to the next. */
+function playFlow(art) {
+  if (!art || !canMove()) return;
+  const wires = [...art.querySelectorAll('.wire')];
+  art.querySelectorAll('.box').forEach((box, i) => {
+    move(box, { opacity: [0, 1], transform: ['scale(.9)', 'scale(1)'] }, { delay: i * 0.22, duration: 0.45 });
+    const wire = wires[i];
+    if (!wire) return;
+    wire.setAttribute('pathLength', '1');
+    move(wire, { strokeDasharray: ['1 1', '1 1'], strokeDashoffset: ['1', '0'] },
+      { type: 'tween', ease: 'easeOut', duration: 0.22, delay: i * 0.22 + 0.16 });
+  });
+}
+
 function buildCase(p) {
   const body = el('div');
   body.append(el('h2', { id: 'case-title', tabIndex: -1 }, p.title));
@@ -443,6 +626,8 @@ function buildCase(p) {
     section('How it flows', drawFlow(p.flow, false), drawFlow(p.flow, true));
   }
   list('My part', p.role);
+  list('What I guided', p.guided);
+  list('What we did as a team', p.shared);
   text('Team and individual work', p.team);
   section('Technology and skills', el('ul', { className: 'badges' }, ...p.stack.map((t) => el('li', {}, t))));
   list('Implementation approach', p.approach);
@@ -471,13 +656,36 @@ function initProjects() {
   const search = $('search');
   const categories = ['All', ...new Set(PROJECTS.map((p) => p.category))];
   let category = 'All';
+  let ready = false;
+  let halt = [];
 
   /* Each case study has its own address, such as #project-autosys-scheduling. */
-  function openCase(p) {
+  function openCase(p, card, side) {
+    const from = card && card.getBoundingClientRect();
     $('case-domain').textContent = [p.domain || p.category, p.period].filter(Boolean).join(', ');
     $('case-body').replaceChildren(buildCase(p));
+    const at = PROJECTS.indexOf(p);
+    const step = (by, word) => {
+      const other = PROJECTS[at + by];
+      if (!other) return el('span');
+      const button = el('button', { type: 'button', className: by > 0 ? 'next' : '' }, el('span', {}, word), other.title);
+      button.addEventListener('click', () => openCase(other, null, by));
+      return button;
+    };
+    $('case-nav').replaceChildren(step(-1, 'Previous'), step(1, 'Next'));
+    dialog.classList.toggle('from-card', Boolean(from) && canMove());
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    if (from) {
+      /* Open out from the card that was selected. */
+      const box = dialog.getBoundingClientRect();
+      const edge = (n) => Math.max(0, n) + 'px';
+      move(dialog, { clipPath: [
+        `inset(${edge(from.top - box.top)} ${edge(box.right - from.right)} ${edge(box.bottom - from.bottom)} ${edge(from.left - box.left)} round 12px)`,
+        'inset(0px 0px 0px 0px round 14px)'] }, { bounce: 0, duration: 0.42 });
+    }
+    if (side) move($('case-body'), { transform: [`translateX(${side * 32}px)`, 'translateX(0px)'], opacity: [0, 1] }, { bounce: 0, duration: 0.35 });
+    $('case-body').querySelectorAll('.diagram').forEach(playFlow);
     $('case-title').focus({ preventScroll: true });
     history.replaceState(null, '', '#project-' + p.id);
   }
@@ -490,7 +698,6 @@ function initProjects() {
   const cards = PROJECTS.map((p, i) => {
     const open = el('button', { type: 'button', className: 'card-open' }, p.title);
     open.setAttribute('aria-haspopup', 'dialog');
-    open.addEventListener('click', () => openCase(p));
     const card = el('article', { className: 'card' },
       miniFlow(p.flow && p.flow.length ? p.flow.length : 3),
       el('h3', {}, open),
@@ -499,6 +706,7 @@ function initProjects() {
       el('ul', { className: 'badges' }, ...p.stack.slice(0, 5).map((t) => el('li', {}, t))),
       el('span', { className: 'card-cue' }, 'Read case study'));
     card.lastChild.setAttribute('aria-hidden', 'true');
+    open.addEventListener('click', () => openCase(p, card));
     /* The first card is wide enough to show its labelled diagram. */
     if (i === 0 && p.flow && p.flow.length) card.prepend(drawFlow(p.flow, false));
     const text = JSON.stringify([p.title, p.category, p.domain, p.period, p.summary, p.overview, p.role, p.stack]).toLowerCase();
@@ -515,6 +723,9 @@ function initProjects() {
 
   function update() {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const spots = new Map(cards.filter((c) => !c.card.hidden).map((c) => [c.card, c.card.getBoundingClientRect()]));
+    halt.forEach((end) => end());
+    halt = [];
     let shown = 0;
     cards.forEach((c) => {
       const match = (category === 'All' || c.category === category) && words.every((w) => c.text.includes(w));
@@ -527,11 +738,33 @@ function initProjects() {
       ? 'Showing all ' + shown
       : 'Showing ' + shown + ' of ' + cards.length;
     $('empty').hidden = shown > 0;
+
+    /* Glide the remaining cards to their new places and bring in new ones. */
+    if (!ready || !canMove()) return;
+    cards.forEach(({ card }) => {
+      if (card.hidden) return;
+      const was = spots.get(card);
+      const now = card.getBoundingClientRect();
+      const x = was ? was.left - now.left : 0;
+      const y = was ? was.top - now.top : 0;
+      if (!was) halt.push(move(card, { opacity: [0, 1], transform: ['scale(.96)', 'scale(1)'] }));
+      else if (x || y) halt.push(move(card, { transform: [`translate(${x}px, ${y}px)`, 'translate(0px, 0px)'] }));
+    });
   }
   const reset = (term) => { search.value = term; category = 'All'; update(); };
   search.addEventListener('input', update);
   $('clear').addEventListener('click', () => { reset(''); search.focus(); });
   update();
+  ready = true;
+
+  /* Draw the first project's diagram the first time it is seen. */
+  const lead = $('cards').querySelector('.diagram');
+  if (lead && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { seen.disconnect(); playFlow(lead); }
+    }, { threshold: 0.6 });
+    seen.observe(lead);
+  }
 
   /* Turn a skill badge into a button when a project uses that skill. */
   document.querySelectorAll('.skills .badges li').forEach((li) => {
@@ -568,13 +801,18 @@ function initCopy() {
     try {
       await navigator.clipboard.writeText(email.textContent.trim());
       status.textContent = 'Email address copied.';
+      $('copy-icon').setAttribute('href', '#i-check');
+      move($('copy-icon').parentElement, { transform: ['scale(.4)', 'scale(1)'] }, { bounce: 0.45 });
     } catch (e) {
       /* Clipboard blocked: select the address so it can be copied by hand. */
       getSelection().selectAllChildren(email);
       status.textContent = 'Copying is blocked in this browser. The address is selected, so you can copy it yourself.';
     }
     clearTimeout(timer);
-    timer = setTimeout(() => { status.textContent = ''; }, 6000);
+    timer = setTimeout(() => {
+      status.textContent = '';
+      $('copy-icon').setAttribute('href', '#i-copy');
+    }, 6000);
   });
 }
 
@@ -583,6 +821,7 @@ function initCopy() {
    ===================================================================== */
 
 start('theme', initTheme);
+start('hero scene', initScene);
 start('menu', initMenu);
 start('projects', initProjects);
 start('career graph', initGraph);
