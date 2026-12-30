@@ -8,7 +8,7 @@ Open `index.html` directly. For an HTTP preview, run `python3 -m http.server 808
 
 The site uses HTML, CSS, vanilla JavaScript and a local copy of Inter under the SIL Open Font License. It has no build step, analytics, third-party scripts or contact backend.
 
-Light mode is the default. A visitor’s explicit theme choice is saved on that device. The portrait frame and data paths animate on entry, then respond to scrolling. Case studies have selectable flow stages. The site respects the device’s reduced motion setting.
+Light mode is the default. A visitor’s explicit theme choice is saved on that device. The portrait and Mexico City illustration fade in on arrival. The caption shows local time in Mexico City. Case studies have selectable flow stages. The site respects the device’s reduced motion setting.
 
 ## Public files
 
@@ -16,10 +16,11 @@ Light mode is the default. A visitor’s explicit theme choice is saved on that 
 | --- | --- |
 | `index.html` | Public text, case studies, technical examples, links and metadata |
 | `style.css` | Layout, themes, print and reduced motion |
-| `script.js` | Navigation, diagrams, filtering, case dialogs and synthetic comparison |
+| `script.js` | Navigation, time display, filtering, case dialogs and synthetic comparison |
 | `assets/images/profile.jpg` | Portrait |
+| `assets/images/*.svg` | Mexico City skyline and four case study illustrations |
 | `assets/images/social-preview.png` | 1200 × 630 link preview |
-| `assets/resume/resume.pdf` | One-page public résumé |
+| `assets/resume/resume.pdf` | Highlighted one-page public résumé |
 | `assets/fonts/` | Inter variable font and license |
 | `assets/icons/` | Site and touch icons |
 | `.nojekyll` | Static hosting marker |
@@ -32,8 +33,8 @@ For a different domain, change the canonical URL, social image addresses and Per
 
 ## Editing
 
-- To add a case, duplicate an article inside `.cases`. Give it a unique `project-` ID, keep its summary and detailed text together, and choose an existing filter group and illustration. Add a filter button if you introduce a new group. Each flow step uses a data-note attribute for its explanation. The first study has a custom exercise that should only appear once.
-- Update roles in `.timeline`. Review the headline, open-to-work status, experience figure, summary, structured data, preview graphic and résumé at the same time.
+- To add a case, duplicate an article inside `.cases`. Give it a unique `project-` ID, keep its summary and detailed text together, and choose a filter group and a local SVG illustration. Add a filter button if you introduce a new group. Each flow step uses a data-note attribute for its explanation. The first study has a custom exercise that should only appear once.
+- Update roles in `.timeline`. Review the headline, contact copy, experience figure, summary, structured data, preview graphic and résumé at the same time.
 - Update credentials in `.certs`. Include dates only when known. Never use a general course description as a personal verification link.
 - To replace the portrait, use a vertical JPG with the face centered and a dark background. Check the crop on a phone. Update the separate sharing graphic as well.
 - Replace the PDF with a public copy only. Increase the version query on changed assets in `index.html` to avoid cached versions.
