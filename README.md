@@ -2,6 +2,8 @@
 
 Banking ETL and data operations portfolio. Four anonymized case studies cover data separation, production support and reconciliation, offer platform upgrades, and legacy file delivery.
 
+Based in Mexico City. Permanent resident of Mexico. My experience includes direct client support, L3 incident triage, release validation and team training. Certifications include GitHub Copilot, GitHub Foundations and Google Cloud Certified Generative AI Leader.
+
 ## Preview
 
 Open `index.html` directly. For an HTTP preview, run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and visit [the local site](http://127.0.0.1:8080/). The hosted page offers a résumé download. A local file preview opens the PDF for viewing.

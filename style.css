@@ -81,9 +81,11 @@ h1{font-size:clamp(3.15rem,6.28vw,5.1rem);font-weight:680;letter-spacing:-.055em
 .socials svg{width:21px;height:21px}
 .portrait{position:relative;justify-self:center;isolation:isolate;width:min(72%,370px);margin-left:7%}
 .portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 6%;border-radius:50%}
-.portrait::before{content:"";position:absolute;z-index:-1;width:230%;aspect-ratio:800/310;left:-65%;bottom:19%;background:url(assets/images/city.svg) center/contain no-repeat;opacity:.41;mask-image:linear-gradient(to right,transparent 13%,#000 24% 88%,transparent)}
+.portrait::before{content:"";position:absolute;z-index:-1;width:230%;aspect-ratio:800/310;left:-65%;bottom:calc(19% + 18px);background:url(assets/images/city.svg) center/contain no-repeat;opacity:.41;mask-image:linear-gradient(to right,transparent 13%,#000 24% 88%,transparent)}
 [data-theme=dark] .portrait::before{filter:invert(1) grayscale(1);opacity:.48}
-figcaption{font-size:.84rem;line-height:1.4;justify-content:center;gap:7px;margin-top:21px;color:var(--body);font-variant-numeric:tabular-nums}
+figcaption{flex-direction:column;font-size:.84rem;line-height:1.4;justify-content:center;gap:5px;margin-top:19px;color:var(--body);font-variant-numeric:tabular-nums}
+.local{display:flex;align-items:center;gap:6px}
+.residency{color:var(--accent);font-weight:550}
 figcaption svg{width:16px;height:16px;color:var(--accent)}
 time{color:var(--muted)}
 time:not(:empty)::before,.meta span::before,.tags li+li::before{content:"·";margin-inline:.55em;color:var(--muted)}
@@ -230,7 +232,7 @@ html:not(.enhanced) .art{align-self:start}
  .stage{display:flex;flex-direction:column-reverse;gap:31px;padding-block:35px 42px;text-align:center}
  .intro{max-width:540px;width:100%}
  .portrait{margin:0;width:clamp(164px,44vw,222px)}
- .portrait::before{width:267%;left:-83.5%;bottom:25%;mask-image:linear-gradient(to right,transparent,#000 11% 89%,transparent)}
+ .portrait::before{width:267%;left:-83.5%;bottom:calc(25% + 15px);mask-image:linear-gradient(to right,transparent,#000 11% 89%,transparent)}
  figcaption{font-size:.76rem;margin:14px -56px 0;gap:5px}
  figcaption svg{width:14px;height:14px}
  .position{justify-content:center;gap:9px;font-size:.84rem}
